@@ -468,6 +468,15 @@ body{margin:0;background:#fff;font-family:'Be Vietnam Pro',sans-serif}
 #gtr .tp-amanah p{font:800 14px/1.2 'Be Vietnam Pro',sans-serif;color:#0b3b24}
 #gtr .tempah-bn .pilih{height:84px;box-sizing:border-box;align-items:center}
 #gtr form textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:14px 14px;border:1.5px solid #b9d8ad;border-radius:10px;background:#fff;font:500 16.5px/1.4 'Be Vietnam Pro',sans-serif;color:#13241a}
+#gtr .lt{margin-top:10px;padding:6px 16px 6px;border-radius:12px;background:#f4faf1;border:1.5px solid #b9d8ad}
+#gtr .lt-b{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0 10px;border-bottom:1px solid #d5eacb}
+#gtr .lt-b.lt-j{border-bottom:0}
+#gtr .lt-k{font:600 14.5px/1.35 'Be Vietnam Pro',sans-serif;color:#13241a}
+#gtr .lt-v{flex:none;font:700 14.5px/1.35 'Be Vietnam Pro',sans-serif;color:#13241a;text-align:right}
+#gtr .lt-hijau{color:#16a34a}
+#gtr .lt-merah{color:#dc2626}
+#gtr .lt-j .lt-k{font-size:16px;font-weight:800}
+#gtr .lt-t{font:800 21px/1.2 'Be Vietnam Pro',sans-serif;color:#16a34a}
 @media (min-width:900px){
   #gtr .pakej-2{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;max-width:780px}
   #gtr .tp-amanah{gap:14px;margin-top:24px}
@@ -988,7 +997,10 @@ body{margin:0;background:#fff;font-family:'Be Vietnam Pro',sans-serif}
   </div>
   <div class="tempah-kad">
     <form>
-      <p class="langkah-no">1 · Maklumat Penghantaran</p>
+      <p class="langkah-no">1 · Pilih Pakej</p>
+      <label class="pilih"><input type="radio" name="pakej" value="Pakej Rawatan Lengkap · 3 Kotak + 2 Ebook · BND 139" checked> Pakej Rawatan Lengkap · 3 Kotak + 2 Ebook · BND 139</label>
+      <label class="pilih"><input type="radio" name="pakej" value="Pakej Melegakan · 1 Kotak + 2 Ebook · BND 69"> Pakej Melegakan · 1 Kotak + 2 Ebook · BND 69</label>
+      <p class="langkah-no">2 · Maklumat Penghantaran</p>
       <label for="nama">Nama</label>
       <input id="nama" name="name" type="text" placeholder="Nama penuh">
       <label for="telefon">No. Telefon / WhatsApp</label>
@@ -997,12 +1009,17 @@ body{margin:0;background:#fff;font-family:'Be Vietnam Pro',sans-serif}
       <input id="alamat" name="address" type="text" placeholder="No. rumah, Simpang, Jalan, Kampong">
       <label for="poskod">Poskod</label>
       <input id="poskod" name="zipcode" type="text" placeholder="cth. BS8811">
-      <p class="langkah-no">2 · Pilih Pakej</p>
-      <label class="pilih"><input type="radio" name="pakej" value="Pakej Rawatan Lengkap · 3 Kotak + 2 Ebook · BND 139" checked> Pakej Rawatan Lengkap · 3 Kotak + 2 Ebook · BND 139</label>
-      <label class="pilih"><input type="radio" name="pakej" value="Pakej Melegakan · 1 Kotak + 2 Ebook · BND 69"> Pakej Melegakan · 1 Kotak + 2 Ebook · BND 69</label>
-      <label for="nota">Nota untuk runner (tidak wajib)</label>
+      <p class="langkah-no">3 · Nota untuk runner (tidak wajib)</p>
       <textarea id="nota" name="message" rows="3" placeholder="cth. Telefon dulu sebelum sampai"></textarea>
-      <button type="submit">TEMPAH SEKARANG</button>
+      <p class="langkah-no">Ringkasan Tempahan</p>
+      <div class="lt">
+        <div class="lt-b"><p class="lt-k">GERTRIVA × 3 kotak</p><p class="lt-v">BND 357.00</p></div>
+        <div class="lt-b"><p class="lt-k">2 Ebook (dihantar di WhatsApp)</p><p class="lt-v lt-hijau">PERCUMA</p></div>
+        <div class="lt-b"><p class="lt-k">Penghantaran runner</p><p class="lt-v lt-hijau">PERCUMA</p></div>
+        <div class="lt-b"><p class="lt-k">Anda jimat</p><p class="lt-v lt-merah">-BND 218.00</p></div>
+        <div class="lt-b lt-j"><p class="lt-k">Bayar bila sampai</p><p class="lt-v lt-t">BND 139.00</p></div>
+      </div>
+      <button type="submit">TEMPAH: BAYAR BND 139 BILA SAMPAI</button>
     </form>
     <p class="tempah-bawah">Barang sampai, baru bayar · Penghantaran PERCUMA seluruh Brunei</p>
   </div>
