@@ -33,7 +33,7 @@
   function cariKad(el, rt) {
     for (var x = el.parentElement, n = 0; x && n < 8; x = x.parentElement, n++) {
       var r = x.getBoundingClientRect();
-      if (r.width > 960 || r.height > 900 || x.classList.contains("ladi-section") || x.classList.contains("ladi-container")) return null;
+      if (r.width > 960 || r.height > 1200 || x.classList.contains("ladi-section") || x.classList.contains("ladi-container")) return null;
       if (r.left <= rt.left + 2 && r.right >= rt.right - 2 && r.top <= rt.top + 2 && r.bottom >= rt.bottom - 2) return x;
     }
     return null;
@@ -48,7 +48,7 @@
         var cx = rt.left + rt.width / 2, pilih = null, jarak = 1e9;
         for (j = 0; j < g.length; j++) {
           var r = g[j].getBoundingClientRect();
-          if (r.width < 220 || r.height < 170 || r.height > 560 || cx < r.left || cx > r.right || r.bottom > rt.top + 3) continue;
+          if (r.width < 220 || r.height < 170 || r.height > 760 || cx < r.left || cx > r.right || r.bottom > rt.top + 3) continue;
           if (rt.top - r.bottom < jarak) { jarak = rt.top - r.bottom; pilih = g[j]; }
         }
         var kadnya = pilih && jarak < 330 ? cariKad(pilih, rt) : null;
