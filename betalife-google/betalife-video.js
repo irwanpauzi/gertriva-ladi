@@ -10,6 +10,9 @@
   var VIDEO = {
     ilham:   "",   /* hero: video/betalife-prof-ilham.mp4 -> muat naik ke LadiPage, tampal link .mp4 di sini */
     alim:    "https://www.youtube.com/shorts/pnn31a9uIYI",
+    sepuluh: "https://www.youtube.com/shorts/IBiDiXkNp2A",
+    seminggu: "https://www.youtube.com/shorts/IXGLicqSTtY",
+    rekomen: "https://www.youtube.com/shorts/vVKyZFPvHak",
     anak:    "https://www.youtube.com/shorts/GHTRhSDhMgc",
     skeptik: "https://www.youtube.com/shorts/-_SpelC-5sQ",
     dr:      "https://s.ladicdn.com/64d0957e7550bc001218243b/whatsapp-video-2025-02-28-at-24556-pm-20250301033658-cgrfv.mp4",
@@ -22,7 +25,8 @@
   /* ---------- video: cari gambar ikut teks nama di bawahnya (ID elemen LadiPage berubah setiap import) ---------- */
   var JENIS = [["ilham", /^Prof Ilham, Formulator$/, 1], ["alim", /^En\. Alim Shah bin Abdullah$/, 1], ["anak", /^Anak yang belikan untuk ayahnya$/, 1],
                ["skeptik", /^Pengguna yang dulu skeptikal$/, 1], ["dr", /^Dr\. Ahmad Mustaqim$/, 1], ["sg1", /^Pakcik yang dulu susah kencing$/, 1],
-               ["sg2", /^Abang dari Pasir Ris$/, 1], ["vn", /^Mesej suara pelanggan setia$/, 0]];
+               ["sg2", /^Abang dari Pasir Ris$/, 1], ["vn", /^Mesej suara pelanggan setia$/, 0],
+               ["sepuluh", /^Abang, hari ke-10 amalkan$/, 1], ["seminggu", /^Pakcik yang kata jangan takut cuba$/, 1], ["rekomen", /^Abang yang dah cuba sebulan lebih$/, 1]];
   var poster = [], aktif = null;
   function idSah(s) { s = String(s || "").trim(); if (/^https:\/\/[^\s"<>]+\.mp4(\?[^\s"<>]*)?$/i.test(s)) return s; var m = /([A-Za-z0-9_-]{11})(?:[?&#].*)?$/.exec(s); return m ? m[1] : ""; }
   /* kad = bekas terkecil yang memuatkan gambar DAN nama; pemain diletak di dalamnya, jadi ia ikut kad bila page diskrol */
