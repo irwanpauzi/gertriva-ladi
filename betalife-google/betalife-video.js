@@ -8,7 +8,7 @@
 (function () {
   if (window.__btlV) return; window.__btlV = 1;
   var VIDEO = {
-    ilham:   "",   /* hero: video/betalife-prof-ilham.mp4 -> muat naik ke LadiPage, tampal link .mp4 di sini */
+    ilham:   "https://s.ladicdn.com/64d0957e7550bc001218243b/betalife-prof-ilham-20261212173607-5dsab.mp4",
     alim:    "https://www.youtube.com/shorts/pnn31a9uIYI",
     sepuluh: "https://www.youtube.com/shorts/IBiDiXkNp2A",
     seminggu: "https://www.youtube.com/shorts/IXGLicqSTtY",
@@ -18,7 +18,7 @@
     dr:      "https://s.ladicdn.com/64d0957e7550bc001218243b/whatsapp-video-2025-02-28-at-24556-pm-20250301033658-cgrfv.mp4",
     sg1:     "https://www.youtube.com/shorts/Bf-KqglYE64",
     sg2:     "https://www.youtube.com/shorts/dFU6biimwS4",
-    vn:      ""    /* mesej suara: video/betalife-voice-note.mp4 -> muat naik ke LadiPage, tampal link .mp4 di sini */
+    vn:      "https://s.ladicdn.com/64d0957e7550bc001218243b/betalife-voice-note-20261212173608-audnd.mp4"
   };
   function teks(e) { return String(e.textContent || "").replace(/\s+/g, " ").trim(); }
 
