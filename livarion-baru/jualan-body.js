@@ -1,6 +1,6 @@
 /* ============================================================
-   LIVARION FLOW BARU — PAGE JUALAN v1.0 (2026-12-27). Susunan order.gertriva.com. Pakej 1 botol RM99 dan 3 botol RM199 (pengguna 2026-12-27: 2 pakej sahaja).
-   Tempat: LadiPage "Livarion Flow Baru" -> Settings > Insert Code > Body. Fail ini dijana (python3 ladipage/bina-skrip.py); ubah jualan-sumber.js, borang.js, kongsi.js.
+   LIVARION FLOW BARU — PAGE JUALAN v1.1 (2026-12-27). Pakej 1 botol RM99 dan 3 botol RM199 (pengguna 2026-12-27: 2 pakej sahaja).
+   Tempat: LadiPage "Livarion Syazwan" (order.livarionshop.my) -> Settings > Insert Code > Body. Fail ini dijana (python3 ladipage/bina-skrip.py); ubah jualan-sumber.js, borang.js, kongsi.js.
    Elemen dicari ikut NAMA FAIL gambar dan AYAT, bukan ID (ID LadiPage berubah setiap import).
    ============================================================ */
 (function () {
@@ -16,11 +16,11 @@
   var F = "'Be Vietnam Pro',sans-serif";
 
   /* ===== TETAPAN BERSAMA: page jualan + page terima kasih (ladipage/kongsi.js) ===== */
-  /* SISTEM TEMPAHAN: kosong = belum disambung. COD disimpan sebagai lead LadiPage; bayaran online ditutup dengan mesej jujur.
-     JANGAN letak alamat n8n GERTRIVA di sini: tempahan Livarion akan bercampur dengan order Gertriva. */
-  var N8N = "";
-  var TQ = "";                                              /* page terima kasih. Kosong = skrin "tempahan diterima" dalam page ini */
-  var WA = "601127402517";                                  /* WhatsApp Livarion (hotline pada page Livarion sedia ada) */
+  /* Set n8n LIVARION sendiri (workflow "Livarion Syazwan Workflow"). JANGAN letak alamat n8n GERTRIVA di sini: tempahan akan bercampur. Kosong = sistem dimatikan, COD jadi lead LadiPage sahaja */
+  var N8N = "https://n8n.gbnetwork-76294039.gbnet.cloud/webhook/livarion-syazwan-";      /* + "tempah" / "semak". n8n mencipta link Bayarcash, menerima callback dan mengesahkan bayaran */
+  var TQ = "https://order.livarionshop.my/tqpage";          /* page terima kasih. Kalau alamat page ditukar, tukar juga const TQ dalam nod n8n "Sahkan Tempahan" */
+  var JUALAN = "https://order.livarionshop.my/";            /* page jualan */
+  var WA = "601154305264";                                  /* WhatsApp pengesahan tempahan (Syazwan) */
   var AWALAN = "lvrFB";                                     /* awalan simpanan dalam pelayar pelanggan */
   var PENERIMA = "TOTALMEN (M) SDN. BHD.";
   var POS_TIMUR = 15, TIMUR = /^(Sabah|Sarawak|WP Labuan)$/;                          /* harga dan pos kena sama dengan n8n: nod Sahkan Tempahan */
@@ -28,7 +28,7 @@
     "1": { nama: "PAKEJ PERCUBAAN", harga: 99, biasa: 129, sub: "1 botol + 2 ebook + stokin terapi", dapat: "2 ebook bernilai RM50 dan stokin terapi", hadiah: "2 Ebook (nilai RM50), Stokin Terapi", g: "lv-pk-1", tag: "JIMAT RM30" },
     "3": { nama: "PAKEJ RAWATAN PENUH", harga: 199, biasa: 387, sub: "3 botol + 2 ebook + Kinoki, tasbih, stokin", dapat: "2 ebook bernilai RM50, Kinoki, tasbih digital dan stokin terapi", hadiah: "2 Ebook (nilai RM50), Kinoki, Tasbih Digital, Stokin Terapi", g: "lv-pk-3", tag: "PALING LARIS" }
   };
-  /* ebook hadiah: [tajuk, fail PDF]. Dalam WhatsApp, link ialah page ini sendiri + "?ebook=1" (buka panel ebook) */
+  /* ebook hadiah: [tajuk, fail PDF]. Dalam WhatsApp, link ialah page jualan + "?ebook=1" (buka panel ebook) */
   var EBOOK = [["Makan Sedap Tanpa Beban Hati", "https://cdn.jsdelivr.net/gh/irwanpauzi/gertriva-ladi@a3952a8603e3ade89fbe89f1802c18abfec91580/livarion-baru/ebook/makan-sedap-tanpa-beban-hati.pdf"], ["Pelan 45 Hari Hati &amp; Ginjal", "https://cdn.jsdelivr.net/gh/irwanpauzi/gertriva-ladi@a3952a8603e3ade89fbe89f1802c18abfec91580/livarion-baru/ebook/pelan-45-hari-hati-ginjal.pdf"]];
   var BAYAR = { fpx: "Online Banking (FPX)", spaylater: "SPayLater", kad: "Kad Kredit / Debit", cod: "COD" };
   var RE_REF = /^LV-[A-Z0-9]{8,20}$/;
@@ -101,7 +101,7 @@
     if (BAYAR[d.bayar]) b.push("Bayaran: " + (d.bayar === "cod" ? "COD (bayar semasa terima)" : BAYAR[d.bayar] + (st === "berjaya" ? " - SUDAH DIBAYAR" : st === "gagal" ? " - BELUM BERJAYA" : " - belum disahkan")));
     if (d.nama) b.push("Nama: " + d.nama, "No. Tel: " + d.tel, "Alamat: " + d.alamat + ", " + d.poskod + " " + d.daerah + ", " + d.negeri);
     b.push("", "Terima kasih.");
-    if (siap) { if (q) b.push("", "Hadiah percuma: " + q.p.hadiah); b.push("", "Baca 2 ebook saya di sini:", location.href.split(/[?#]/)[0] + "?ebook=1"); }
+    if (siap) { if (q) b.push("", "Hadiah percuma: " + q.p.hadiah); b.push("", "Baca 2 ebook saya di sini:", JUALAN + "?ebook=1"); }
     return "https://wa.me/" + WA + "?text=" + encodeURIComponent(b.join("\n"));
   }
 
@@ -499,9 +499,11 @@ function lvrOrgan(hos,asas){
   function tutupZum() { var z = document.getElementById("gd-z"); if (z) z.parentNode.removeChild(z); }
 
   /* ===== 9. borang tempahan LadiPage (ladipage/borang.js) =====
-     Medan borang ialah medan LadiPage sebenar, jadi LadiPage simpan lead. Skrip: lukis kad pakej + cara bayaran, ringkasan ikut pakej dan negeri,
-     poskod -> daerah + negeri, semak medan. N8N kosong = COD disimpan di LadiPage + skrin "diterima"; online ditutup dengan mesej jujur.
-     Bila N8N diisi, aliran penuh (link bayaran Bayarcash + page terima kasih) hidup semula, sama macam order.gertriva.com. */
+     Medan borang ialah medan LadiPage sebenar, jadi LadiPage simpan lead (termasuk nombor telefon yang ditaip tetapi tempahan belum dihantar).
+     Skrip: lukis kad pakej + cara bayaran, ringkasan ikut pakej dan negeri, poskod -> daerah + negeri, semak medan, kemudian hantar ke n8n
+     serentak dengan LadiPage. COD -> page terima kasih. Online -> n8n cipta link Bayarcash dan pelanggan dibawa ke situ; Bayarcash bawa balik ke
+     page terima kasih, yang bertanya n8n sama ada bayaran lepas. Status TIDAK pernah diambil daripada pelayar pelanggan.
+     Suis kecemasan: kosongkan N8N dalam kongsi.js = COD jadi lead LadiPage + skrin "diterima", bayaran online ditutup dengan mesej jujur. */
   var fb = null, sibuk = false, ambilLadi = null, ladiSiap = false, ringkas = null, poskodLepas = "";
   function borang() {
     if (fb && document.contains(fb)) return fb;
