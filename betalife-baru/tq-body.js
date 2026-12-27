@@ -152,7 +152,7 @@
     var siap = k === "cod" || k === "berjaya", mula = !kini, x; kini = k;
     Object.keys(KEADAAN).forEach(function (n) { papar(S[n], n === k); }); papar(S.langkah, siap); papar(S.ebook, siap); papar(S.ringkas, !!PAKEJ[d.pakej]);
     if (k === "gagal" && (x = cari(/^Sebab:/, S.gagal)[0])) x.textContent = "Sebab: " + sebabMelayu(st && st.sebab);
-    kad(); semua('a[href*="wa.me/"]').forEach(function (a) { a.href = mesejWA(d, kini); a.target = "_blank"; a.rel = "noopener"; });
+    kad(); semua('a[href*="wa.me/"]:not([href*="aksi="])').forEach(function (a) { a.href = mesejWA(d, kini); a.target = "_blank"; a.rel = "noopener"; });
     document.documentElement.classList.remove("gtq-tunggu"); if (!S[k] && window.__gtqSandar) window.__gtqSandar();
     if (!mula) window.scrollTo(0, 0);
   }
