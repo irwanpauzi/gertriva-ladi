@@ -22,11 +22,11 @@
   var PENERIMA = "TOTALMEN (M) SDN. BHD.";
   var POS_TIMUR = 15, TIMUR = /^(Sabah|Sarawak|WP Labuan)$/;                          /* harga dan pos kena sama dengan n8n: nod Sahkan Tempahan */
   var PAKEJ = {
-    "1": { nama: "PAKEJ MELEGAKAN", harga: 99, biasa: 169, sub: "1 botol + 2 ebook + stokin terapi", dapat: "2 ebook prostat dan stokin terapi", hadiah: "2 Ebook Prostat, Stokin Terapi", g: "bl-pk-1", tag: "JIMAT RM70" },
+    "1": { nama: "PAKEJ MELEGAKAN", harga: 109, biasa: 169, sub: "1 botol + 2 ebook + stokin terapi", dapat: "2 ebook prostat dan stokin terapi", hadiah: "2 Ebook Prostat, Stokin Terapi", g: "bl-pk-1", tag: "JIMAT RM60" },
     "3": { nama: "PAKEJ PENJAGAAN MAKSIMUM", harga: 199, biasa: 507, sub: "3 botol + 2 ebook + Kinoki, tasbih, stokin", dapat: "2 ebook prostat, Kinoki, tasbih digital dan stokin terapi", hadiah: "2 Ebook Prostat, Kinoki, Tasbih Digital, Stokin Terapi", g: "bl-pk-3", tag: "PALING LARIS" }
   };
   /* ebook hadiah: [tajuk, fail PDF]. Dalam WhatsApp, link ialah page jualan + "?ebook=1" (buka panel ebook) */
-  var EBOOK = [["27 Cara Penjagaan Prostat Lelaki", "https://cdn.jsdelivr.net/gh/irwanpauzi/gertriva-ladi@8d2b35014a15e91e093c521261dfcc5a3d354bc0/betalife-baru/ebook/27-Cara-Penjagaan-Prostat-Lelaki.pdf"], ["7 Nasihat Pakar Untuk Prostat", "https://cdn.jsdelivr.net/gh/irwanpauzi/gertriva-ladi@8d2b35014a15e91e093c521261dfcc5a3d354bc0/betalife-baru/ebook/7-Nasihat-Pakar-Untuk-Prostat.pdf"]];
+  var EBOOK = [["27 Cara Penjagaan Prostat Lelaki", "https://cdn.jsdelivr.net/gh/irwanpauzi/gertriva-ladi@f2e89979116d8cafb9174e9c4bcb5701953d60da/betalife-baru/ebook/27-Cara-Penjagaan-Prostat-Lelaki.pdf"], ["7 Nasihat Pakar Untuk Prostat", "https://cdn.jsdelivr.net/gh/irwanpauzi/gertriva-ladi@f2e89979116d8cafb9174e9c4bcb5701953d60da/betalife-baru/ebook/7-Nasihat-Pakar-Untuk-Prostat.pdf"]];
   var BAYAR = { fpx: "Online Banking (FPX)", spaylater: "SPayLater", kad: "Kad Kredit / Debit", cod: "COD" };
   var RE_REF = /^BL-[A-Z0-9]{8,20}$/;
   function sv(d, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; }
@@ -265,11 +265,11 @@
   }
   function lencana(t) { if (document.getElementById("gtq-u")) return; var e = buat("div", "", t); e.id = "gtq-u"; document.body.appendChild(e); }
   function gaya() {
-    var g = buat("style"); g.textContent = "html,body{background:#f4f2f0!important}.gtq-pusing{animation:gtqpusing 1.1s linear infinite}@keyframes gtqpusing{to{transform:rotate(360deg)}}" +
+    var g = buat("style"); g.textContent = "html,body{background:#fff3e6!important}.gtq-pusing{animation:gtqpusing 1.1s linear infinite}@keyframes gtqpusing{to{transform:rotate(360deg)}}" +
       ".gtq-k{position:relative;box-sizing:border-box;width:100%;max-width:640px;margin:12px auto 0;padding:8px 18px 10px;border-radius:14px;background:#fff;border:1px solid #dedcda;box-shadow:0 10px 26px rgba(30,14,4,.1);font-family:" + F + "}.gtq-k.gtq-ldp{position:absolute;z-index:5;left:50%;width:calc(100% - 36px);margin:0;transform:translateX(-50%)}.gtq-k *{box-sizing:border-box}" +
       ".gtq-k .r{display:flex;justify-content:space-between;gap:14px;padding:10px 0;font:500 14.5px/1.45 " + F + ";color:#4a4542;text-align:left}.gtq-k .r+.r{border-top:1px dashed #e3e1e0}.gtq-k b{flex:1;min-width:0;font-weight:700;color:#0d0b0a;text-align:right;overflow-wrap:anywhere}.gtq-k .al b{font-weight:500}.gtq-k .ya b{color:#018041}.gtq-k .tak b{color:#d0101f}.gtq-k .tg b{color:#e85500}.gtq-k .j{align-items:center}.gtq-k .j b{font:800 25px/1.2 " + F + ";color:#018041}.gtq-k .n{padding:10px 0 6px;border-top:1px dashed #e3e1e0;font:500 14px/1.5 " + F + ";color:#4a4542;text-align:center}" +
-      "#gtq-l{position:fixed;z-index:90000080;left:0;top:0;right:0;bottom:0;padding:24vh 24px 0;background:#f4f2f0;color:#0d0b0a;text-align:center;font-family:" + F + "}#gtq-l .o{width:64px;height:64px;margin:0 auto;border-radius:50%;border:7px solid #e3e1e0;border-top-color:#008a45;animation:gtqpusing .9s linear infinite}#gtq-l h2{margin:22px 0 0;font:800 25px/1.3 " + F + ";color:#0d0b0a}#gtq-l p{margin:8px 0 0;font:500 16px/1.6 " + F + "}#gtq-l a{display:inline-block;margin-top:26px;font:700 15px/1.4 " + F + ";color:#0d0b0a}" +
-      "#gtq-u{position:fixed;z-index:9000;left:50%;bottom:10px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);padding:7px 14px;border-radius:99px;background:#0d0b0a;color:#ff9226;font:700 14px/1.4 " + F + ";text-align:center;pointer-events:none;opacity:.94}@media (prefers-reduced-motion:reduce){.gtq-pusing,#gtq-l .o{animation-duration:3s}}";
+      "#gtq-l{position:fixed;z-index:90000080;left:0;top:0;right:0;bottom:0;padding:24vh 24px 0;background:#fff3e6;color:#0d0b0a;text-align:center;font-family:" + F + "}#gtq-l .o{width:64px;height:64px;margin:0 auto;border-radius:50%;border:7px solid #e3e1e0;border-top-color:#008a45;animation:gtqpusing .9s linear infinite}#gtq-l h2{margin:22px 0 0;font:800 25px/1.3 " + F + ";color:#0d0b0a}#gtq-l p{margin:8px 0 0;font:500 16px/1.6 " + F + "}#gtq-l a{display:inline-block;margin-top:26px;font:700 15px/1.4 " + F + ";color:#0d0b0a}" +
+      "#gtq-u{position:fixed;z-index:9000;left:50%;bottom:10px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);padding:7px 14px;border-radius:99px;background:#ff7a00;color:#0d0b0a;font:700 14px/1.4 " + F + ";text-align:center;pointer-events:none;opacity:.94}@media (prefers-reduced-motion:reduce){.gtq-pusing,#gtq-l .o{animation-duration:3s}}";
     document.head.appendChild(g);
   }
 

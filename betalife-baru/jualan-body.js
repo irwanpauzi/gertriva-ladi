@@ -1,5 +1,5 @@
 /* ============================================================
-   BETALIFE FLOW BARU — PAGE JUALAN v1.0 (2026-12-27). Pakej 1 botol RM99 dan 3 botol RM199.
+   BETALIFE FLOW BARU — PAGE JUALAN v1.0 (2026-12-27). Pakej 1 botol RM109 dan 3 botol RM199.
    Tempat: LadiPage 6b306e7f91a22037a9b3a364 -> Settings > Insert Code > Body. Fail ini dijana (python3 ladipage/bina-skrip.py); ubah jualan-sumber.js, borang.js, kongsi.js.
    Elemen dicari ikut NAMA FAIL gambar dan AYAT, bukan ID (ID LadiPage berubah setiap import).
    ============================================================ */
@@ -11,7 +11,7 @@
   var LC = "https://s.ladicdn.com/64d0957e7550bc001218243b/", YT = "https://www.youtube.com/shorts/";
   var VIDEO = { azlee: YT + "HiTHtCRgn3c", roy: YT + "LvIb7BAi4Vc", sepuluh: YT + "IBiDiXkNp2A", alim: YT + "pnn31a9uIYI", seminggu: YT + "IXGLicqSTtY", sg2: YT + "dFU6biimwS4",
     dr: LC + "whatsapp-video-2025-02-28-at-24556-pm-20250301033658-cgrfv.mp4", ilham: LC + "betalife-prof-ilham-20261212173607-5dsab.mp4", vn: LC + "betalife-voice-note-20261212173608-audnd.mp4" };
-  var TEMPATAN = location.protocol === "file:", ASAS = TEMPATAN ? "gambar/" : "https://cdn.jsdelivr.net/gh/irwanpauzi/gertriva-ladi@8d2b35014a15e91e093c521261dfcc5a3d354bc0/betalife-baru/gambar/";
+  var TEMPATAN = location.protocol === "file:", ASAS = TEMPATAN ? "gambar/" : "https://cdn.jsdelivr.net/gh/irwanpauzi/gertriva-ladi@f2e89979116d8cafb9174e9c4bcb5701953d60da/betalife-baru/gambar/";
   var UJIAN = /[?&]ujian=1(&|$)/.test(location.search);
   /* telefon yang minta "kurangkan gerakan": hanya skrol automatik dan denyutan butang video dimatikan. Animasi organ, meter dan slider ialah ISI page, jadi mesti tetap bergerak */
   var TENANG = !!(window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches);
@@ -28,11 +28,11 @@
   var PENERIMA = "TOTALMEN (M) SDN. BHD.";
   var POS_TIMUR = 15, TIMUR = /^(Sabah|Sarawak|WP Labuan)$/;                          /* harga dan pos kena sama dengan n8n: nod Sahkan Tempahan */
   var PAKEJ = {
-    "1": { nama: "PAKEJ MELEGAKAN", harga: 99, biasa: 169, sub: "1 botol + 2 ebook + stokin terapi", dapat: "2 ebook prostat dan stokin terapi", hadiah: "2 Ebook Prostat, Stokin Terapi", g: "bl-pk-1", tag: "JIMAT RM70" },
+    "1": { nama: "PAKEJ MELEGAKAN", harga: 109, biasa: 169, sub: "1 botol + 2 ebook + stokin terapi", dapat: "2 ebook prostat dan stokin terapi", hadiah: "2 Ebook Prostat, Stokin Terapi", g: "bl-pk-1", tag: "JIMAT RM60" },
     "3": { nama: "PAKEJ PENJAGAAN MAKSIMUM", harga: 199, biasa: 507, sub: "3 botol + 2 ebook + Kinoki, tasbih, stokin", dapat: "2 ebook prostat, Kinoki, tasbih digital dan stokin terapi", hadiah: "2 Ebook Prostat, Kinoki, Tasbih Digital, Stokin Terapi", g: "bl-pk-3", tag: "PALING LARIS" }
   };
   /* ebook hadiah: [tajuk, fail PDF]. Dalam WhatsApp, link ialah page jualan + "?ebook=1" (buka panel ebook) */
-  var EBOOK = [["27 Cara Penjagaan Prostat Lelaki", "https://cdn.jsdelivr.net/gh/irwanpauzi/gertriva-ladi@8d2b35014a15e91e093c521261dfcc5a3d354bc0/betalife-baru/ebook/27-Cara-Penjagaan-Prostat-Lelaki.pdf"], ["7 Nasihat Pakar Untuk Prostat", "https://cdn.jsdelivr.net/gh/irwanpauzi/gertriva-ladi@8d2b35014a15e91e093c521261dfcc5a3d354bc0/betalife-baru/ebook/7-Nasihat-Pakar-Untuk-Prostat.pdf"]];
+  var EBOOK = [["27 Cara Penjagaan Prostat Lelaki", "https://cdn.jsdelivr.net/gh/irwanpauzi/gertriva-ladi@f2e89979116d8cafb9174e9c4bcb5701953d60da/betalife-baru/ebook/27-Cara-Penjagaan-Prostat-Lelaki.pdf"], ["7 Nasihat Pakar Untuk Prostat", "https://cdn.jsdelivr.net/gh/irwanpauzi/gertriva-ladi@f2e89979116d8cafb9174e9c4bcb5701953d60da/betalife-baru/ebook/7-Nasihat-Pakar-Untuk-Prostat.pdf"]];
   var BAYAR = { fpx: "Online Banking (FPX)", spaylater: "SPayLater", kad: "Kad Kredit / Debit", cod: "COD" };
   var RE_REF = /^BL-[A-Z0-9]{8,20}$/;
   function sv(d, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; }
@@ -170,7 +170,7 @@
       ".gd-t{position:absolute;left:0;top:0;width:100%;height:100%;cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:3}.gd-t svg{position:absolute;left:3.75%;top:5.2%;width:12.1%;height:auto;opacity:0;transform:scale(.4);transition:opacity .15s,transform .25s cubic-bezier(.3,1.6,.6,1)}.gd-t[aria-checked=true] svg{opacity:1;transform:none}.gd-t:focus-visible{outline:3px solid #ff7a00;outline-offset:-3px}" +
       ".gd-k{position:absolute;top:50%;left:4%;z-index:4;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#fff;border:5px solid #008a45;box-shadow:0 3px 8px rgba(0,0,0,.35);transition:left 1.9s cubic-bezier(.3,.7,.3,1)}" +
       "#gd-h{position:fixed;z-index:9990;left:50%;top:8px;width:calc(100% - 36px);max-width:680px;transform:translate(-50%,-140%);opacity:0;transition:transform .3s,opacity .3s;display:grid;grid-template-columns:74px repeat(3,1fr);gap:8px;align-items:center;padding:9px 12px;border-radius:16px;background:#ffffff;box-shadow:0 8px 24px rgba(30,14,4,.28);pointer-events:none;box-sizing:border-box}#gd-h.on{transform:translate(-50%,0);opacity:1}" +
-      "#gd-h .b{width:64px;height:64px;padding-top:7px;border-radius:50%;background:#fff;border:4px solid #0d0b0a;box-sizing:border-box;text-align:center;color:#0d0b0a;font:800 14px/1.1 " + F + "}#gd-h .b b{display:block;font:800 24px/1.05 " + F + "}" +
+      "#gd-h .b{width:64px;height:64px;padding-top:7px;border-radius:50%;background:#fff;border:4px solid #ff7a00;box-sizing:border-box;text-align:center;color:#0d0b0a;font:800 14px/1.1 " + F + "}#gd-h .b b{display:block;font:800 24px/1.05 " + F + "}" +
       "#gd-h .k{padding:8px 2px 7px;border-radius:11px;border:1.5px dashed #cbc7c5;color:#6e6763;text-align:center;font:700 14px/1.3 " + F + ";transition:background .3s,color .3s}#gd-h .k svg{display:block;width:21px;height:21px;margin:0 auto 2px}#gd-h .k.on{background:#0d0b0a;border:1.5px solid #0d0b0a;color:#fff}" +
       ".gv-p{position:absolute;z-index:40;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent}.gv-p:after{content:'';position:absolute;inset:8px;border-radius:50%;border:3px solid rgba(255,255,255,.9);animation:gdnadi 1.8s ease-out infinite}@keyframes gdnadi{0%{transform:scale(.92);opacity:.9}100%{transform:scale(1.55);opacity:0}}" +
       "#gv-l{position:absolute;z-index:90;overflow:hidden;background:#0d0b0a}#gv-l iframe,#gv-l video{position:absolute;left:0;top:0;width:100%;height:100%;border:0;background:#0d0b0a;object-fit:contain}" +
@@ -214,20 +214,20 @@ var BL_BABAK=[
  ['✓','JAWAPANNYA','BETALIFE, 8 bahan jaga prostat','Saw Palmetto, Delima, Akar Lalang dan 5 lagi. Kunyah 1 tablet pagi, 1 tablet malam.']];
 function blOrgan(hos,asas){
  var g='http://www.w3.org/2000/svg',PD='M180 240C146 236 90 210 86 150 82 102 126 76 180 76s98 26 94 74c-4 60-60 86-94 90z',PC='M180 230C150 226 100 202 96 150 93 110 132 86 180 86s87 24 84 64c-4 52-54 76-84 80z';
- var lb=function(x,y,t,a,x1,y1,x2,y2){return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="#b5a49c" stroke-width="1" stroke-dasharray="1.5 3" stroke-linecap="round"/><text x="'+x+'" y="'+y+'" text-anchor="'+a+'" class="lb">'+t+'</text>'};
+ var lb=function(x,y,t,a,x1,y1,x2,y2){return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="#8a6f62" stroke-width="1" stroke-dasharray="1.5 3" stroke-linecap="round"/><text x="'+x+'" y="'+y+'" text-anchor="'+a+'" class="lb">'+t+'</text>'};
  var pil=function(id,x,y,w,t,c,k){return '<g id="'+id+'" opacity="0"><rect x="'+(x-w/2)+'" y="'+(y-14)+'" width="'+w+'" height="28" rx="14" fill="'+c+'"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" class="pl" fill="'+(k||'#fff')+'">'+t+'</text></g>'};
  var bin=function(d){return [[-15,-10,6],[-6,8,7],[-20,6,5],[-9,-18,4.500],[-24,-3,4]].map(function(q){return '<circle cx="'+(d*(22-q[0]*-.1)+d*-q[0]*.55)+'" cy="'+q[1]+'" r="'+q[2]+'" fill="#ff9a86" opacity=".5"/>'}).join('')};
  hos.innerHTML='<svg xmlns="'+g+'" viewBox="0 0 360 462" style="display:block;width:100%;height:auto" role="img" aria-label="Animasi prostat membesar, saluran kencing terhimpit dan pundi kencing tak habis kosong"><defs>'+
- '<style>.lb{font:700 12px "Be Vietnam Pro",sans-serif;fill:#f4ebe6;letter-spacing:.4px}.pl{font:800 14px "Be Vietnam Pro",sans-serif}</style>'+
+ '<style>.lb{font:700 12px "Be Vietnam Pro",sans-serif;fill:#3a2a24;letter-spacing:.4px}.pl{font:800 14px "Be Vietnam Pro",sans-serif}</style>'+
  '<radialGradient id="gM"><stop offset="0" stop-color="#ff3b24" stop-opacity=".85"/><stop offset=".5" stop-color="#e02a1a" stop-opacity=".34"/><stop offset="1" stop-color="#e02a1a" stop-opacity="0"/></radialGradient>'+
  '<radialGradient id="gH"><stop offset="0" stop-color="#1fd07a" stop-opacity=".7"/><stop offset=".6" stop-color="#00a854" stop-opacity=".22"/><stop offset="1" stop-color="#00a854" stop-opacity="0"/></radialGradient>'+
- '<radialGradient id="gT" cx=".5" cy=".28" r=".8"><stop offset="0" stop-color="#43160f"/><stop offset=".6" stop-color="#190c0a"/><stop offset="1" stop-color="#0d0b0a"/></radialGradient>'+
+ '<radialGradient id="gT" cx=".5" cy=".28" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#fff1e2"/><stop offset="1" stop-color="#ffdcb8"/></radialGradient>'+
  '<linearGradient id="gW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9e8d"/><stop offset=".45" stop-color="#d9493c"/><stop offset="1" stop-color="#8d1c17"/></linearGradient>'+
  '<linearGradient id="gU" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#f0a417"/></linearGradient>'+
  '<radialGradient id="gP" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="#ffb3a0"/><stop offset=".45" stop-color="#e2574a"/><stop offset="1" stop-color="#94201b"/></radialGradient>'+
  '<clipPath id="cP"><path d="'+PC+'"/></clipPath></defs>'+
  '<rect width="360" height="462" rx="22" fill="url(#gT)"/>'+
- '<path d="M22 150C44 250 78 300 112 372M338 150C316 250 282 300 248 372" fill="none" stroke="#6a4a40" stroke-width="16" stroke-linecap="round" opacity=".28"/>'+
+ '<path d="M22 150C44 250 78 300 112 372M338 150C316 250 282 300 248 372" fill="none" stroke="#e8a77c" stroke-width="16" stroke-linecap="round" opacity=".28"/>'+
  '<circle id="gHj" cx="180" cy="276" r="150" fill="url(#gH)" opacity="0"/><circle id="gMr" cx="180" cy="282" r="122" fill="url(#gM)" opacity="0"/>'+
  '<path d="M58 58C64 92 80 110 100 124M302 58C296 92 280 110 260 124" fill="none" stroke="#c4473b" stroke-width="9" stroke-linecap="round"/><path d="M58 58C64 92 80 110 100 124M302 58C296 92 280 110 260 124" fill="none" stroke="#ffb09f" stroke-width="2.500" stroke-linecap="round" opacity=".6"/>'+
  '<g id="gPd"><path d="'+PD+'" fill="url(#gW)"/><path d="'+PC+'" fill="#4d1310"/><g clip-path="url(#cP)"><path id="aU" fill="url(#gU)"/><path id="aU2" fill="#fff3b8" opacity=".55"/></g><path d="M112 118C124 100 146 92 166 91" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".38"/></g>'+
@@ -236,9 +236,9 @@ function blOrgan(hos,asas){
  '<path id="sL" d="M180 232V438" fill="none" stroke="#3b0f0c" stroke-width="10" stroke-linecap="round"/><path id="sJ" fill="none" stroke="#3b0f0c" stroke-linecap="round"/><path id="sK" fill="none" stroke="url(#gP)" stroke-linecap="butt"/>'+
  '<g id="gX"></g><g id="gS" opacity="0"><circle cx="180" cy="282" r="17" fill="#fff"/><path d="M172.500 274.500l15 15M187.500 274.500l-15 15" stroke="#d0101f" stroke-width="5" stroke-linecap="round"/></g>'+
  lb(346,38,'PUNDI KENCING','end',236,88,262,44)+lb(14,262,'PROSTAT','start',132,276,76,262)+lb(346,398,'SALURAN','end',192,394,282,394)+
- '<g id="gN" opacity="0"><path d="M44 26a17 17 0 1 0 17 23 14 14 0 0 1-17-23z" fill="#ffd97a"/><circle cx="24" cy="78" r="1.600" fill="#fff"/><circle cx="76" cy="20" r="1.800" fill="#fff"/><circle cx="92" cy="50" r="1.300" fill="#fff"/></g>'+
+ '<g id="gN" opacity="0"><path d="M44 26a17 17 0 1 0 17 23 14 14 0 0 1-17-23z" fill="#f0a417"/><circle cx="24" cy="78" r="1.800" fill="#f0a417"/><circle cx="76" cy="20" r="2" fill="#f0a417"/><circle cx="92" cy="50" r="1.600" fill="#f0a417"/></g>'+
  pil('t0',180,150,128,'LAJU & LAWAS','#008a45')+pil('t1',180,342,142,'MULA MEMBESAR','#ff7a00','#0d0b0a')+pil('t2',180,352,112,'TERHIMPIT','#d0101f')+pil('t3',180,150,112,'KENA TERAN','#d0101f')+pil('t4',180,150,148,'MASIH ADA BAKI','#d0101f')+pil('t5',180,150,142,'3 PAGI, LAGI?!','#d0101f')+pil('t6',180,150,152,'TERSEKAT TERUS','#d0101f')+pil('t7',216,356,146,'PROSTAT DIJAGA','#008a45')+
- '<g id="gB2" opacity="0"><ellipse cx="62" cy="440" rx="40" ry="6" fill="#000" opacity=".5"/><image href="'+asas+'o-botol.webp" x="24" y="308" width="76" height="132"/></g></svg>';
+ '<g id="gB2" opacity="0"><ellipse cx="62" cy="440" rx="40" ry="6" fill="#7a3a10" opacity=".25"/><image href="'+asas+'o-botol.webp" x="24" y="308" width="76" height="132"/></g></svg>';
  var $=function(n){return hos.querySelector('#'+n)},set=function(n,a,v){$(n).setAttribute(a,v)},pec=function(x){return x-Math.floor(x)},rw=function(j){return pec(Math.sin(j*127.1+3.7)*43758.5)},K=[],j;
  for(j=0;j<34;j++){var c=document.createElementNS(g,'circle');c.setAttribute('opacity',0);$('gX').appendChild(c);K.push(c)}
  /*        0   1    2    3    4    5    6   7 */
@@ -377,8 +377,8 @@ function blOrgan(hos,asas){
       var ladi = c.classList.contains("ladi-carousel"), isi = c.querySelector(ladi ? ".ladi-carousel-content" : ".trek"); if (!isi || isi.children.length < 2) return;
       SLIDER.push({ c: c, isi: isi, ladi: ladi, n: isi.children.length, i: -1 });
     });
-    var nama = ["syahmi", "enam", "zamri", "hiby", "misbah", "pelangi", "ekon", "syahrim"], kecil = nama.map(function (n) { return gambar("k-" + n)[0]; }).filter(Boolean).map(bekas), utama = SLIDER.filter(function (s) { return s.c.contains(gambar("c-syahmi")[0] || null); })[0];
-    if (utama && kecil.length === 8) {
+    var nama = ["syahmi", "tujuh", "hiby", "pelangi", "ekon", "syahrim"], kecil = nama.map(function (n) { return gambar("k-" + n)[0]; }).filter(Boolean).map(bekas), utama = SLIDER.filter(function (s) { return s.c.contains(gambar("c-syahmi")[0] || null); })[0];
+    if (utama && kecil.length === nama.length) {
       utama.kecil = kecil;
       kecil.forEach(function (k, i) { k.classList.add("gd-kcl"); k.setAttribute("role", "button"); k.tabIndex = 0; k.setAttribute("aria-label", "Lihat testimoni " + (i + 1)); k.addEventListener("click", function () { keSlaid(utama, i); }); k.addEventListener("keydown", function (e) { if (e.key === "Enter") keSlaid(utama, i); }); });
     }
@@ -396,21 +396,24 @@ function blOrgan(hos,asas){
     var a = s.isi.children[0], b = s.isi.children[1], w = b.offsetLeft - a.offsetLeft || b.offsetWidth || 1, x = s.ladi ? -(parseFloat(s.isi.style.left) || 0) : s.isi.scrollLeft;
     return Math.max(0, Math.min(s.n - 1, Math.round(x / w)));
   }
+  function slaidNampak(s, i) { var a = kot(s.isi.children[i]), b = kot(s.c); return a.width > 0 && a.left >= b.left - 8 && a.right <= b.right + 8; }
   function kemasSlider() {
     if (document.hidden) return;
     SLIDER.forEach(function (s) {
-      var i = indeks(s); if (i === s.i) return; s.i = i;
+      /* desktop: beberapa slaid nampak serentak, jadi slaid hujung tak pernah sampai ke tepi kiri. Tanda slaid yang ditekan selagi ia nampak dan slider belum bergerak sendiri */
+      var i = indeks(s), p = s.pilih; if (p != null) { if (Date.now() < s.rehat || i === s.di) { s.di = i; if (slaidNampak(s, p)) i = p; } else s.pilih = null; }
+      if (i === s.i) return; s.i = i;
       if (s.kecil) s.kecil.forEach(function (k, j) { k.classList.toggle("ini", j === i); k.classList.toggle("lain", j !== i); });
     });
   }
   function keSlaid(s, i) {
-    s.rehat = Date.now() + 10000;
+    s.rehat = Date.now() + 10000; s.pilih = i;
     if (!s.ladi) { var ke = s.isi.children[i].offsetLeft - s.isi.children[0].offsetLeft, g = s.giliran = (s.giliran || 0) + 1; s.isi.scrollTo({ left: ke, behavior: "smooth" }); setTimeout(function () { if (g === s.giliran && indeks(s) !== i) s.isi.scrollTo({ left: ke, behavior: "auto" }); }, 900); return; }      /* pratonton sahaja */
     /* cara rasmi LadiPage: terus ke slaid itu (nombor bermula 1). LadiPage mengabaikan arahan semasa slaid masih bergerak (350 ms), jadi semak semula setiap 430 ms sehingga sampai; tekanan terbaru menang */
-    var e = s.c.closest(".ladi-element"), n = 0, api = null, giliran = s.giliran = (s.giliran || 0) + 1; try { if (e && e.id && typeof window.ladi === "function") api = window.ladi(e.id); } catch (x) {}
+    var e = s.c.closest(".ladi-element"), n = 0, api = null, lama = null, giliran = s.giliran = (s.giliran || 0) + 1; try { if (e && e.id && typeof window.ladi === "function") api = window.ladi(e.id); } catch (x) {}
     var kiri = s.c.querySelector(".ladi-carousel-arrow-left"), kanan = s.c.querySelector(".ladi-carousel-arrow-right");
     (function langkah() {
-      var k = indeks(s); if (giliran !== s.giliran || k === i || n++ > s.n) return;
+      var k = indeks(s), x = s.isi.style.left; if (giliran !== s.giliran || k === i || (x === lama && slaidNampak(s, i)) || n++ > s.n) return; lama = x;
       try { if (api && api.index) api.index(i + 1); else (k < i ? kanan : kiri).click(); } catch (x) { (k < i ? kanan : kiri).click(); }
       setTimeout(langkah, 430);
     })();
@@ -535,13 +538,13 @@ function blOrgan(hos,asas){
     ".gb-b{position:relative!important;display:grid!important;width:100%!important;height:100%;margin:0!important;padding:0!important;box-sizing:border-box;gap:12px;font-family:" + F + ";text-align:left}" +
     ".gb-b *{box-sizing:border-box}.gb-b .gb-k{position:relative!important;display:block!important;width:auto!important;height:auto!important;min-width:0;margin:0!important;padding:0!important;border:1.5px solid #cbc7c5!important;border-radius:11px!important;background:#fff!important;color:#0d0b0a!important;font:500 14px/1.35 " + F + "!important;transition:background .15s,border-color .15s;-webkit-tap-highlight-color:transparent}" +
     ".gb-b .gb-k>span{display:none!important}.gb-b .gb-k>input{position:absolute!important;z-index:3;left:0;top:0;width:100%!important;height:100%!important;margin:0!important;opacity:0;cursor:pointer;-webkit-appearance:none;appearance:none}" +
-    ".gb-b .gb-k.on{background:#0d0b0a!important;background:linear-gradient(180deg,#1a1614,#0d0b0a)!important;border-color:#ff7a00!important;color:#fff!important;box-shadow:0 5px 14px rgba(30,14,4,.28)}.gb-b .gb-k:focus-within{outline:3px solid rgba(255,122,0,.75);outline-offset:2px}" +
+    ".gb-b .gb-k.on{background:#fff0df!important;border-color:#ff7a00!important;color:#0d0b0a!important;box-shadow:0 0 0 2px #ff7a00,0 6px 16px rgba(200,90,0,.24)}.gb-b .gb-k:focus-within{outline:3px solid rgba(255,122,0,.75);outline-offset:2px}" +
     ".gb-t{position:absolute;left:9px;top:9px;width:22px;height:22px;border-radius:6px;border:1.5px solid #cbc7c5;background:#fff;color:transparent}.gb-t svg{display:block;width:100%;height:100%}.gb-k.on .gb-t{border-color:#ff7a00;background:#ff7a00;color:#0d0b0a}" +
-    ".gb-pakej{grid-auto-rows:1fr}.gb-pakej .gb-k>div.gb-i{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 8px 7px}.gb-b .gb-g{display:block!important;height:84px!important;width:auto!important;max-width:60%!important;margin:0!important}.gb-n{margin-top:6px;font:800 15.5px/1.35 " + F + ";text-align:center;white-space:nowrap}.gb-n b{color:#d0101f;font-weight:800}.gb-k.on .gb-n b{color:#ff9226}.gb-s{margin-top:1px;font:500 14px/1.35 " + F + ";text-align:center;color:#4a4542;white-space:nowrap}.gb-k.on .gb-s{color:#edebe9}" +
+    ".gb-pakej{grid-auto-rows:1fr}.gb-pakej .gb-k>div.gb-i{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 8px 7px}.gb-b .gb-g{display:block!important;height:84px!important;width:auto!important;max-width:60%!important;margin:0!important}.gb-n{margin-top:6px;font:800 15.5px/1.35 " + F + ";text-align:center;white-space:nowrap}.gb-n b{color:#d0101f;font-weight:800}.gb-s{margin-top:1px;font:500 14px/1.35 " + F + ";text-align:center;color:#4a4542;white-space:nowrap}.gb-k.on .gb-s{color:#1a1614}" +
     ".gb-e{position:absolute;z-index:2;right:10px;top:-11px;padding:4px 11px;border-radius:7px;background:#ff7a00;background:linear-gradient(180deg,#ff9226,#ff7a00);font:800 14px/1.3 " + F + ";color:#0d0b0a;box-shadow:0 2px 5px rgba(0,0,0,.18)}.gb-3 .gb-e{display:flex;align-items:center;gap:5px;padding:5px 12px 5px 9px;border-radius:99px;top:-13px;background:#d0101f;background:linear-gradient(180deg,#ee2a3a,#d0101f);color:#fff}.gb-e svg{width:15px;height:15px;color:#ffe033}" +
     ".gb-b.gb-bayar{gap:12px;grid-auto-rows:1fr}.gb-bayar .gb-k>div.gb-i{height:100%;display:flex;align-items:center;gap:12px;padding:0 12px 0 46px}.gb-bayar .gb-t{left:13px;top:50%;margin-top:-11px;border-radius:50%}" +
-    ".gb-l{flex:0 0 84px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:#fff}.gb-b .gb-l img{display:block!important;width:auto!important;height:auto!important;max-width:78px!important;max-height:26px!important;margin:0!important}.gb-cod .gb-l{background:none}.gb-c{width:46px;height:46px;border-radius:50%;background:#f4f2f0;color:#0d0b0a;padding:9px}.gb-c svg{display:block;width:100%;height:100%}.gb-k.on .gb-c{background:#fff}" +
-    ".gb-u{flex:1;min-width:0;text-align:left;white-space:nowrap}.gb-v{font:800 16.5px/1.3 " + F + "}.gb-v i{font:700 14px/1.3 " + F + ";font-style:normal}.gb-w{margin-top:2px;font:500 14px/1.35 " + F + ";color:#4a4542}.gb-k.on .gb-w{color:#edebe9}" +
+    ".gb-l{flex:0 0 84px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:#fff}.gb-b .gb-l img{display:block!important;width:auto!important;height:auto!important;max-width:78px!important;max-height:26px!important;margin:0!important}.gb-cod .gb-l{background:none}.gb-c{width:46px;height:46px;border-radius:50%;background:#fff3e6;color:#0d0b0a;padding:9px}.gb-c svg{display:block;width:100%;height:100%}.gb-k.on .gb-c{background:#fff}" +
+    ".gb-u{flex:1;min-width:0;text-align:left;white-space:nowrap}.gb-v{font:800 16.5px/1.3 " + F + "}.gb-v i{font:700 14px/1.3 " + F + ";font-style:normal}.gb-w{margin-top:2px;font:500 14px/1.35 " + F + ";color:#4a4542}.gb-k.on .gb-w{color:#1a1614}" +
     ".gb-salah{border-color:#d0101f!important;box-shadow:0 0 0 3px rgba(208,16,31,.14)!important}.gb-isi{border-color:#008a45!important;box-shadow:0 0 0 4px rgba(0,138,69,.18)!important;transition:box-shadow .3s,border-color .3s}.gb-p{display:inline-block;width:27px;height:27px;margin:-3px 9px -7px 0;vertical-align:baseline}.gb-p svg{display:block;width:100%;height:100%}" +
     ".gb-pakej.gb-2{grid-template-columns:1fr 1fr}.gb-pakej.gb-2 .gb-n{white-space:normal}.gb-b.gb-2 .gb-g{height:64px!important}@media (prefers-reduced-motion:reduce){.gb-b .gb-k,.gb-isi{transition:none}}";
   var IK_COD = "M9 3.500h9v7H9zM12 3.500v2.500h3V3.500M3 14.500h3.500c2 0 3 1.500 5 1.500h2.500a1.500 1.500 0 0 1 0 3H10M14.500 17l4.500-2.200a1.500 1.500 0 0 1 1.500 2.600L14 21H3";
@@ -708,7 +711,7 @@ function blOrgan(hos,asas){
 
   /* ---------- skrin penuh: sedang simpan / membuka bayaran / ralat ---------- */
   var GAYA_STATUS =
-    "html.gb-buka,html.gb-buka body{overflow:hidden!important}html.gb-buka .ladipage-message{display:none!important}#gb-s{position:fixed;z-index:90000080;left:0;top:0;right:0;bottom:0;overflow:auto;-webkit-overflow-scrolling:touch;background:#f4f2f0;background:linear-gradient(180deg,#faf9f8,#e5e3e2);font-family:" + F + ";color:#0d0b0a;text-align:center}#gb-s *{box-sizing:border-box;margin:0;padding:0}" +
+    "html.gb-buka,html.gb-buka body{overflow:hidden!important}html.gb-buka .ladipage-message{display:none!important}#gb-s{position:fixed;z-index:90000080;left:0;top:0;right:0;bottom:0;overflow:auto;-webkit-overflow-scrolling:touch;background:#fff3e6;background:linear-gradient(180deg,#fffaf4,#ffe9d3);font-family:" + F + ";color:#0d0b0a;text-align:center}#gb-s *{box-sizing:border-box;margin:0;padding:0}" +
     "#gb-s .k{width:100%;max-width:480px;margin:0 auto;padding:34px 20px 40px}#gb-s .lg{display:block;width:170px;height:auto;margin:0 auto 26px}#gb-s .o{position:relative;width:84px;height:84px;margin:0 auto;border-radius:50%}#gb-s .o.x{padding:20px;background:#d0101f;color:#fff;box-shadow:0 10px 24px rgba(208,16,31,.28)}#gb-s .o.y{padding:20px;background:#008a45;color:#fff;box-shadow:0 10px 24px rgba(0,138,69,.3)}#gb-s .o svg{display:block;width:44px;height:44px}" +
     "#gb-s .o.p{background:#fff;box-shadow:0 8px 20px rgba(30,14,4,.14)}#gb-s .o.p:after{content:'';position:absolute;inset:12px;border-radius:50%;border:6px solid #e6e4e3;border-top-color:#008a45;animation:gbputar .9s linear infinite}@keyframes gbputar{to{transform:rotate(360deg)}}" +
     "#gb-s h2{margin-top:20px;font:800 26px/1.28 " + F + ";color:#0d0b0a}#gb-s .p{margin-top:10px;font:500 16px/1.6 " + F + ";color:#1a1614}#gb-s .c{margin-top:20px;padding:16px 18px;border-radius:14px;background:#fff;border:1px solid #dedcda;box-shadow:0 8px 22px rgba(30,14,4,.1)}#gb-s .r{display:flex;justify-content:space-between;gap:14px;padding:7px 0;font:500 14.5px/1.45 " + F + ";color:#4a4542;text-align:left}#gb-s .r b{flex:1;text-align:right;font-weight:700;color:#0d0b0a;overflow-wrap:anywhere}#gb-s .r+.r{border-top:1px dashed #e3e1e0}#gb-s .r.j b{font:800 21px/1.2 " + F + ";color:#d0101f}" +
