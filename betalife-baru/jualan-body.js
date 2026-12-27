@@ -18,10 +18,10 @@
   var F = "'Be Vietnam Pro',sans-serif";
 
   /* ===== TETAPAN BERSAMA: page jualan + page terima kasih (ladipage/kongsi.js) ===== */
-  /* n8n BETALIFE belum disambung. JANGAN letak alamat n8n jenama lain di sini: tempahan akan bercampur. Kosong = COD masuk sebagai lead LadiPage, bayaran online ditutup dengan mesej jujur */
-  var N8N = "";      /* + "tempah" / "semak". n8n mencipta link Bayarcash, menerima callback dan mengesahkan bayaran */
-  var TQ = "";                                              /* page terima kasih, contoh "https://domain-anda/tqpage". Kosong = skrin "Tempahan diterima" keluar atas page jualan. Kalau alamat page ditukar, tukar juga const TQ dalam nod n8n "Sahkan Tempahan" */
-  var JUALAN = "";                                          /* page jualan. Kosong = alamat page jualan yang sedang dibuka */
+  /* Set n8n BETALIFE sendiri (workflow "Betalife Lelaki Sihat"). JANGAN letak alamat n8n jenama lain di sini: tempahan akan bercampur. Kosong = sistem dimatikan: COD jadi lead LadiPage sahaja, bayaran online ditutup dengan mesej jujur */
+  var N8N = "https://n8n.gbnetwork-76294039.gbnet.cloud/webhook/betalife-lelakisihat-";      /* + "tempah" / "semak". n8n mencipta link Bayarcash, menerima callback dan mengesahkan bayaran */
+  var TQ = "https://www.lelakisihat.my/thankyou";           /* page terima kasih. Kalau alamat page ditukar, tukar juga const TQ dalam nod n8n "Sahkan Tempahan" */
+  var JUALAN = "https://www.lelakisihat.my/";               /* page jualan. Kosong = alamat page jualan yang sedang dibuka */
   if (!JUALAN) try { JUALAN = window.__blFlow ? location.href.split(/[?#]/)[0] : (JSON.parse(localStorage.getItem("blFB_tempahan") || "null") || {}).jualan || ""; } catch (e) {}
   var WA = "601154305264";                                  /* WhatsApp pengesahan tempahan */
   var AWALAN = "blFB";                                     /* awalan simpanan dalam pelayar pelanggan */
@@ -384,13 +384,25 @@ function blOrgan(hos,asas){
     }
     setInterval(kemasSlider, 350); kemasSlider(); SLIDER.forEach(gerakSendiri);
   }
-  /* LadiPage tak tanda autoplay (data-auto) pada slider yang hanya ada dua kedudukan di desktop: gerakkan sendiri bila nampak, rehat 10 s selepas disentuh */
+  /* LadiPage mengunci semua slider sebaik jari menyentuhnya (24 jam) dan hanya membukanya pada touchend. Bila sentuhan itu bertukar jadi tatalan page, telefon menghantar
+     touchcancel, yang LadiPage tak layan: semua slider, leret dan anak panah beku. Buka kunci itu sendiri sebaik tiada jari di skrin. */
+  var JARI = 0;
+  function bukaKunci() {
+    if (JARI) return; try {
+      var R = window.LadiPageScript.runtime, id = R.current_element_mouse_down_carousel, T = R.timenext_carousel || {}, k; if (id) R.current_element_mouse_down_carousel = null;
+      for (k in T) if (T[k] > Date.now() + 60000) { delete T[k]; id = k; }
+      if (id) { var q = document.getElementById(id).querySelector(".ladi-carousel-content"), x = q.getAttribute("data-left"); q.style.removeProperty("transition-duration"); if (q.style.left && x) q.style.left = x; }      /* slaid yang tertarik separuh kembali ke tempatnya */
+    } catch (e) {}
+  }
+  ["touchstart", "touchend", "touchcancel"].forEach(function (n) { document.addEventListener(n, function (e) { JARI = e.touches ? e.touches.length : 0; if (!JARI) setTimeout(bukaKunci, 60); }, { passive: true, capture: true }); });
+  /* gerak sendiri: 2.5 s selepas nampak, kemudian setiap 4 s. Menatal page tak menghentikannya; menyentuh slider itu sendiri = rehat 6 s, tekan gambar kecil = 10 s */
   function gerakSendiri(s) {
-    var kanan = s.ladi && s.c.getAttribute("data-auto") !== "1" && s.c.querySelector(".ladi-carousel-arrow-right"), sek = seksyen(s.c), nampak = false; s.rehat = 0;
-    if (!kanan || !sek) return;
-    function henti() { s.rehat = Date.now() + 10000; }
-    bilaNampak(s.c, function (ada) { nampak = ada; }, 0.4); sek.addEventListener("pointerdown", henti, { passive: true }); s.c.addEventListener("mouseenter", henti);
-    setInterval(function () { if (nampak && !document.hidden && Date.now() > s.rehat) kanan.click(); }, 4000);
+    var kanan = s.ladi && s.c.querySelector(".ladi-carousel-arrow-right"), nampak = false; s.rehat = s.rehat || 0; if (!kanan) return;
+    function rehat(t) { s.rehat = Math.max(s.rehat, Date.now() + t); } s.tangguh = rehat;
+    bilaNampak(s.c, function (ada) { if (ada && !nampak) rehat(2500); nampak = ada; }, 0.4);
+    s.c.addEventListener("touchstart", function () { s.lepas = s.rehat; rehat(6000); }, { passive: true }); s.c.addEventListener("touchcancel", function () { s.rehat = s.lepas || 0; rehat(1500); }, { passive: true });
+    s.c.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") rehat(10000); });
+    setInterval(function () { if (!nampak || document.hidden || JARI || Date.now() < s.rehat) return; bukaKunci(); kanan.click(); rehat(4000); }, 500);
   }
   function indeks(s) {
     var a = s.isi.children[0], b = s.isi.children[1], w = b.offsetLeft - a.offsetLeft || b.offsetWidth || 1, x = s.ladi ? -(parseFloat(s.isi.style.left) || 0) : s.isi.scrollLeft;
@@ -402,12 +414,12 @@ function blOrgan(hos,asas){
     SLIDER.forEach(function (s) {
       /* desktop: beberapa slaid nampak serentak, jadi slaid hujung tak pernah sampai ke tepi kiri. Tanda slaid yang ditekan selagi ia nampak dan slider belum bergerak sendiri */
       var i = indeks(s), p = s.pilih; if (p != null) { if (Date.now() < s.rehat || i === s.di) { s.di = i; if (slaidNampak(s, p)) i = p; } else s.pilih = null; }
-      if (i === s.i) return; s.i = i;
+      if (i === s.i) return; s.i = i; if (s.tangguh) s.tangguh(4000);
       if (s.kecil) s.kecil.forEach(function (k, j) { k.classList.toggle("ini", j === i); k.classList.toggle("lain", j !== i); });
     });
   }
   function keSlaid(s, i) {
-    s.rehat = Date.now() + 10000; s.pilih = i;
+    s.rehat = Date.now() + 10000; s.pilih = i; bukaKunci();
     if (!s.ladi) { var ke = s.isi.children[i].offsetLeft - s.isi.children[0].offsetLeft, g = s.giliran = (s.giliran || 0) + 1; s.isi.scrollTo({ left: ke, behavior: "smooth" }); setTimeout(function () { if (g === s.giliran && indeks(s) !== i) s.isi.scrollTo({ left: ke, behavior: "auto" }); }, 900); return; }      /* pratonton sahaja */
     /* cara rasmi LadiPage: terus ke slaid itu (nombor bermula 1). LadiPage mengabaikan arahan semasa slaid masih bergerak (350 ms), jadi semak semula setiap 430 ms sehingga sampai; tekanan terbaru menang */
     var e = s.c.closest(".ladi-element"), n = 0, api = null, lama = null, giliran = s.giliran = (s.giliran || 0) + 1; try { if (e && e.id && typeof window.ladi === "function") api = window.ladi(e.id); } catch (x) {}
@@ -601,7 +613,7 @@ function blOrgan(hos,asas){
     tulis(r.nama, q.p.nama); tulis(r.asal, "RM" + q.p.biasa); tulis(r.jimat, "-RM" + (q.p.biasa - q.p.harga)); tulis(r.jumlah, "RM" + q.jumlah);
     if (r.pos && r.pos.nodeType) { tulis(r.pos, q.pos ? "RM" + q.pos : "PERCUMA"); r.pos.style.color = q.pos ? "#0d0b0a" : ""; }
     if (r.dapat) { var h = "Termasuk: " + q.p.dapat; if (teks(r.dapat) !== h) r.dapat.innerHTML = "<b>Termasuk:</b> " + q.p.dapat; }
-    tulis(r.email, y === "cod" ? "Email (tak wajib)" : "Email (tak wajib, untuk resit bayaran)");
+    tulis(r.email, "Email (tak wajib)");
     if (r.butang) { var t = y === "cod" ? "TEMPAH SEKARANG" : "TERUSKAN KE BAYARAN"; if (teks(r.butang) !== t || !r.butang.querySelector(".gb-p")) r.butang.innerHTML = '<span class="gb-p">' + sv(IK_PERISAI, 2.2) + "</span>" + t; }
   }
 

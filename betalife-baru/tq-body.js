@@ -12,10 +12,10 @@
   var UJIAN = /[?&]ujian=1(&|$)/.test(location.search), CONTOH = false, F = "'Be Vietnam Pro',sans-serif";
 
   /* ===== TETAPAN BERSAMA: page jualan + page terima kasih (ladipage/kongsi.js) ===== */
-  /* n8n BETALIFE belum disambung. JANGAN letak alamat n8n jenama lain di sini: tempahan akan bercampur. Kosong = COD masuk sebagai lead LadiPage, bayaran online ditutup dengan mesej jujur */
-  var N8N = "";      /* + "tempah" / "semak". n8n mencipta link Bayarcash, menerima callback dan mengesahkan bayaran */
-  var TQ = "";                                              /* page terima kasih, contoh "https://domain-anda/tqpage". Kosong = skrin "Tempahan diterima" keluar atas page jualan. Kalau alamat page ditukar, tukar juga const TQ dalam nod n8n "Sahkan Tempahan" */
-  var JUALAN = "";                                          /* page jualan. Kosong = alamat page jualan yang sedang dibuka */
+  /* Set n8n BETALIFE sendiri (workflow "Betalife Lelaki Sihat"). JANGAN letak alamat n8n jenama lain di sini: tempahan akan bercampur. Kosong = sistem dimatikan: COD jadi lead LadiPage sahaja, bayaran online ditutup dengan mesej jujur */
+  var N8N = "https://n8n.gbnetwork-76294039.gbnet.cloud/webhook/betalife-lelakisihat-";      /* + "tempah" / "semak". n8n mencipta link Bayarcash, menerima callback dan mengesahkan bayaran */
+  var TQ = "https://www.lelakisihat.my/thankyou";           /* page terima kasih. Kalau alamat page ditukar, tukar juga const TQ dalam nod n8n "Sahkan Tempahan" */
+  var JUALAN = "https://www.lelakisihat.my/";               /* page jualan. Kosong = alamat page jualan yang sedang dibuka */
   if (!JUALAN) try { JUALAN = window.__blFlow ? location.href.split(/[?#]/)[0] : (JSON.parse(localStorage.getItem("blFB_tempahan") || "null") || {}).jualan || ""; } catch (e) {}
   var WA = "601154305264";                                  /* WhatsApp pengesahan tempahan */
   var AWALAN = "blFB";                                     /* awalan simpanan dalam pelayar pelanggan */
