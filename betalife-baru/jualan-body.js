@@ -23,7 +23,7 @@
   var TQ = "https://www.lelakisihat.my/thankyou";           /* page terima kasih. Kalau alamat page ditukar, tukar juga const TQ dalam nod n8n "Sahkan Tempahan" */
   var JUALAN = "https://www.lelakisihat.my/";               /* page jualan. Kosong = alamat page jualan yang sedang dibuka */
   if (!JUALAN) try { JUALAN = window.__blFlow ? location.href.split(/[?#]/)[0] : (JSON.parse(localStorage.getItem("blFB_tempahan") || "null") || {}).jualan || ""; } catch (e) {}
-  var WA = "601154305264";                                  /* WhatsApp pengesahan tempahan */
+  var WA = "60147683846";                                  /* WhatsApp pengesahan tempahan */
   var AWALAN = "blFB";                                     /* awalan simpanan dalam pelayar pelanggan */
   var PENERIMA = "TOTALMEN (M) SDN. BHD.";
   var POS_TIMUR = 15, TIMUR = /^(Sabah|Sarawak|WP Labuan)$/;                          /* harga dan pos kena sama dengan n8n: nod Sahkan Tempahan */
