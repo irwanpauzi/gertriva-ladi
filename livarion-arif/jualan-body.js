@@ -366,6 +366,20 @@ function lvrOrgan(hos,asas){
     });
   }
 
+  /* Penukar LadiPage kadang-kadang meletakkan sebaris elemen DI BELAKANG kotak pejal bekasnya (import 2026-12-29: baris SPayLater hilang di bawah kotak putih jadual bayaran). Kotak pejal yang
+     menutup penuh adik-beradik yang nombor ID-nya lebih besar (dibuat selepas kotak itu, jadi sepatutnya di atas) dialih ke belakang */
+  function lapisan() {
+    var no = function (e) { return +(/(\d+)$/.exec(e.id) || [0, 0])[1]; };
+    semua(".ladi-group,.ladi-section > .ladi-container").forEach(function (g) {
+      [].filter.call(g.children, function (c) { return /^BOX/.test(c.id); }).forEach(function (b) {
+        var w = b.querySelector(".ladi-box"), q = kot(b), lama; if (!w || !q.width || !q.height || !/^rgb\(/.test(getComputedStyle(w).backgroundColor)) return;
+        for (var x = b.previousElementSibling; x; x = x.previousElementSibling) { var r = kot(x);
+          if (r.width && r.height && no(x) > no(b) && r.left >= q.left - 2 && r.right <= q.right + 2 && r.top >= q.top - 2 && r.bottom <= q.bottom + 2) lama = x; }
+        if (lama) g.insertBefore(b, lama);
+      });
+    });
+  }
+
   /* ===== 6. slider: gambar kecil. Tiada nombor slaid (bilangan buat testimoni nampak sikit) ===== */
   var SLIDER = [];
   function slider() {
@@ -881,7 +895,7 @@ function lvrOrgan(hos,asas){
   function skrol() { if (tunda) return; tunda = requestAnimationFrame(function () { tunda = 0; try { kemasHari(); if (aktif && !document.fullscreenElement && !document.webkitFullscreenElement) { var r = kot(aktif.kad); if (r.bottom < 0 || r.top > window.innerHeight) jeda(); } } catch (e) {} }); }
   function mula() {
     try { petaGambar(); } catch (e) {}
-    [kadPakej, logoPenuh, organ, semakan, meter, pengiraHari, tarikh, slider, cariPoster, sijil, binaBorang, akor, senget, popupPembeli].forEach(function (f) { try { f(); } catch (e) { if (UJIAN && window.console) console.log("laFB", f.name, e.message); } });
+    [lapisan, kadPakej, logoPenuh, organ, semakan, meter, pengiraHari, tarikh, slider, cariPoster, sijil, binaBorang, akor, senget, popupPembeli].forEach(function (f) { try { f(); } catch (e) { if (UJIAN && window.console) console.log("laFB", f.name, e.message); } });
     skrol();
   }
   window.addEventListener("scroll", skrol, { passive: true }); window.addEventListener("resize", skrol);
