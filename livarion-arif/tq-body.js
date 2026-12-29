@@ -27,7 +27,7 @@
     "5": { nama: "PAKEJ PALING JIMAT", harga: 299, biasa: 645, sub: "5 botol + 2 ebook + Kinoki, tasbih, stokin", dapat: "2 ebook bernilai RM50, Kinoki, tasbih digital dan stokin terapi", hadiah: "2 Ebook (nilai RM50), Kinoki, Tasbih Digital, Stokin Terapi", g: "lv-pk-5", tag: "JIMAT RM346" }
   };
   /* ebook hadiah: [tajuk, fail PDF]. Dalam WhatsApp, link ialah page jualan + "?ebook=1" (buka panel ebook) */
-  var EBOOK = [["Makan Sedap Tanpa Beban Hati", "https://cdn.jsdelivr.net/gh/irwanpauzi/gertriva-ladi@49bcf5afecddb8bb48e4cde029fe7113283daec5/livarion-arif/ebook/makan-sedap-tanpa-beban-hati.pdf"], ["Pelan 45 Hari Hati &amp; Ginjal", "https://cdn.jsdelivr.net/gh/irwanpauzi/gertriva-ladi@49bcf5afecddb8bb48e4cde029fe7113283daec5/livarion-arif/ebook/pelan-45-hari-hati-ginjal.pdf"]];
+  var EBOOK = [["Makan Sedap Tanpa Beban Hati", "https://cdn.jsdelivr.net/gh/irwanpauzi/gertriva-ladi@f1deda9839e9a905eae1ee71f04c390746d8fe21/livarion-arif/ebook/makan-sedap-tanpa-beban-hati.pdf"], ["Pelan 45 Hari Hati &amp; Ginjal", "https://cdn.jsdelivr.net/gh/irwanpauzi/gertriva-ladi@f1deda9839e9a905eae1ee71f04c390746d8fe21/livarion-arif/ebook/pelan-45-hari-hati-ginjal.pdf"]];
   var BAYAR = { fpx: "Online Banking (FPX)", spaylater: "SPayLater", kad: "Kad Kredit / Debit", cod: "COD" };
   var RE_REF = /^LA-[A-Z0-9]{8,20}$/;
   function sv(d, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; }

@@ -9,7 +9,7 @@
   /* ===== TETAPAN ===== */
   var RIBEN_SENGET = true;     /* riben senget macam rujukan. false = lurus */
   var VIDEO = { azhar: "https://www.youtube.com/shorts/QflJLYc9Z6s", mas: "https://www.youtube.com/shorts/ztWZFeqsmdI", akak: "https://www.youtube.com/shorts/3xWH-H8rF5U", pakcik: "https://www.youtube.com/shorts/8D39y8B3jzI", abang: "https://www.youtube.com/shorts/Iqmuk_aR6sM" };
-  var TEMPATAN = location.protocol === "file:", ASAS = TEMPATAN ? "gambar/" : "https://cdn.jsdelivr.net/gh/irwanpauzi/gertriva-ladi@49bcf5afecddb8bb48e4cde029fe7113283daec5/livarion-arif/gambar/";
+  var TEMPATAN = location.protocol === "file:", ASAS = TEMPATAN ? "gambar/" : "https://cdn.jsdelivr.net/gh/irwanpauzi/gertriva-ladi@f1deda9839e9a905eae1ee71f04c390746d8fe21/livarion-arif/gambar/";
   var UJIAN = /[?&]ujian=1(&|$)/.test(location.search);
   /* telefon yang minta "kurangkan gerakan": hanya skrol automatik dan denyutan butang video dimatikan. Animasi organ, meter dan slider ialah ISI page, jadi mesti tetap bergerak */
   var TENANG = !!(window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches);
@@ -31,7 +31,7 @@
     "5": { nama: "PAKEJ PALING JIMAT", harga: 299, biasa: 645, sub: "5 botol + 2 ebook + Kinoki, tasbih, stokin", dapat: "2 ebook bernilai RM50, Kinoki, tasbih digital dan stokin terapi", hadiah: "2 Ebook (nilai RM50), Kinoki, Tasbih Digital, Stokin Terapi", g: "lv-pk-5", tag: "JIMAT RM346" }
   };
   /* ebook hadiah: [tajuk, fail PDF]. Dalam WhatsApp, link ialah page jualan + "?ebook=1" (buka panel ebook) */
-  var EBOOK = [["Makan Sedap Tanpa Beban Hati", "https://cdn.jsdelivr.net/gh/irwanpauzi/gertriva-ladi@49bcf5afecddb8bb48e4cde029fe7113283daec5/livarion-arif/ebook/makan-sedap-tanpa-beban-hati.pdf"], ["Pelan 45 Hari Hati &amp; Ginjal", "https://cdn.jsdelivr.net/gh/irwanpauzi/gertriva-ladi@49bcf5afecddb8bb48e4cde029fe7113283daec5/livarion-arif/ebook/pelan-45-hari-hati-ginjal.pdf"]];
+  var EBOOK = [["Makan Sedap Tanpa Beban Hati", "https://cdn.jsdelivr.net/gh/irwanpauzi/gertriva-ladi@f1deda9839e9a905eae1ee71f04c390746d8fe21/livarion-arif/ebook/makan-sedap-tanpa-beban-hati.pdf"], ["Pelan 45 Hari Hati &amp; Ginjal", "https://cdn.jsdelivr.net/gh/irwanpauzi/gertriva-ladi@f1deda9839e9a905eae1ee71f04c390746d8fe21/livarion-arif/ebook/pelan-45-hari-hati-ginjal.pdf"]];
   var BAYAR = { fpx: "Online Banking (FPX)", spaylater: "SPayLater", kad: "Kad Kredit / Debit", cod: "COD" };
   var RE_REF = /^LA-[A-Z0-9]{8,20}$/;
   function sv(d, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; }
@@ -353,7 +353,7 @@ function lvrOrgan(hos,asas){
   /* pusingkan ayat bersama kotak latarnya (kotak terkecil yang membalut ayat) */
   function senget() {
     if (!RIBEN_SENGET || senget.siap) return; senget.siap = 1;
-    [[/^Untuk Hati Berlemak & Buah Pinggang$/, -1.6, "#formula"], [/^Saya dah jaga makan/, -1.6], [/^Hanya Buka, Kunyah/, -1.6], [/^(FEEDBACK|PENJELASAN) : (?!Antara)/, -1.2], [/^Harga Promosi \+ Hadiah/, -1.4], [/^Tawaran Hari Ini$|^\d+\/\d+\/\d{4} /, -1.4]].forEach(function (x) {
+    [[/^LIVARION Jaga Hati & Buah Pinggang Sekali$/, -1.6, "#formula"], [/^Saya dah jaga makan/, -1.6], [/^Hanya Buka, Kunyah/, -1.6], [/^(FEEDBACK|PENJELASAN) : (?!Antara)/, -1.2], [/^Harga Promosi \+ Hadiah/, -1.4], [/^Tawaran Hari Ini$|^\d+\/\d+\/\d{4} /, -1.4]].forEach(function (x) {
       cari(x[0]).forEach(function (t) {
         var s = seksyen(t); if (x[2] && s.querySelector("h1")) return;      /* bukan yang di hero */
         var e = el(t), r = kot(t), L = [e];
