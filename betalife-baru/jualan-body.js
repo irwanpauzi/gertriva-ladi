@@ -11,7 +11,7 @@
   var LC = "https://s.ladicdn.com/64d0957e7550bc001218243b/", YT = "https://www.youtube.com/shorts/";
   var VIDEO = { skeptik: YT + "-_SpelC-5sQ", kedai: YT + "BcMHeVMfOkU", sepuluh: YT + "IBiDiXkNp2A", alim: YT + "pnn31a9uIYI", seminggu: YT + "IXGLicqSTtY", sg2: YT + "dFU6biimwS4",
     dr: LC + "whatsapp-video-2025-02-28-at-24556-pm-20250301033658-cgrfv.mp4", ilham: LC + "betalife-prof-ilham-20261212173607-5dsab.mp4", vn: LC + "betalife-voice-note-20261212173608-audnd.mp4" };
-  var TEMPATAN = location.protocol === "file:", ASAS = TEMPATAN ? "gambar/" : "https://cdn.jsdelivr.net/gh/irwanpauzi/gertriva-ladi@e44a0c8a2e4a1c3d3002d287ed4e38072551fc1f/betalife-baru/gambar/";
+  var TEMPATAN = location.protocol === "file:", ASAS = TEMPATAN ? "gambar/" : "https://cdn.jsdelivr.net/gh/irwanpauzi/gertriva-ladi@91702ab488704d9363654ce474eca8af4420d591/betalife-baru/gambar/";
   var UJIAN = /[?&]ujian=1(&|$)/.test(location.search);
   /* telefon yang minta "kurangkan gerakan": hanya skrol automatik dan denyutan butang video dimatikan. Animasi organ, meter dan slider ialah ISI page, jadi mesti tetap bergerak */
   var TENANG = !!(window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches);
@@ -32,7 +32,7 @@
     "3": { nama: "PAKEJ PENJAGAAN MAKSIMUM", harga: 199, biasa: 507, sub: "3 botol + 2 ebook + Kinoki, tasbih, stokin", dapat: "2 ebook prostat, Kinoki, tasbih digital dan stokin terapi", hadiah: "2 Ebook Prostat, Kinoki, Tasbih Digital, Stokin Terapi", g: "bl-pk-3", tag: "PALING LARIS" }
   };
   /* ebook hadiah: [tajuk, fail PDF]. Dalam WhatsApp, link ialah page jualan + "?ebook=1" (buka panel ebook) */
-  var EBOOK = [["27 Cara Penjagaan Prostat Lelaki", "https://cdn.jsdelivr.net/gh/irwanpauzi/gertriva-ladi@e44a0c8a2e4a1c3d3002d287ed4e38072551fc1f/betalife-baru/ebook/27-Cara-Penjagaan-Prostat-Lelaki.pdf"], ["7 Nasihat Pakar Untuk Prostat", "https://cdn.jsdelivr.net/gh/irwanpauzi/gertriva-ladi@e44a0c8a2e4a1c3d3002d287ed4e38072551fc1f/betalife-baru/ebook/7-Nasihat-Pakar-Untuk-Prostat.pdf"]];
+  var EBOOK = [["27 Cara Penjagaan Prostat Lelaki", "https://cdn.jsdelivr.net/gh/irwanpauzi/gertriva-ladi@91702ab488704d9363654ce474eca8af4420d591/betalife-baru/ebook/27-Cara-Penjagaan-Prostat-Lelaki.pdf"], ["7 Nasihat Pakar Untuk Prostat", "https://cdn.jsdelivr.net/gh/irwanpauzi/gertriva-ladi@91702ab488704d9363654ce474eca8af4420d591/betalife-baru/ebook/7-Nasihat-Pakar-Untuk-Prostat.pdf"]];
   var BAYAR = { fpx: "Online Banking (FPX)", spaylater: "SPayLater", kad: "Kad Kredit / Debit", cod: "COD" };
   var RE_REF = /^BL-[A-Z0-9]{8,20}$/;
   function sv(d, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; }
@@ -472,7 +472,7 @@ function blOrgan(hos,asas){
   /* Dua kad video di atas dulu ulang orang yang sama dengan slider bawah. Page yang diimport 29/12/2026 masih menyimpan gambar dan ayat lama, jadi ia ditukar di sini.
      Import seterusnya dah guna gambar baru, dan fungsi ini tak buat apa-apa */
   function videoAtas() {
-    [["bl-u-alim", "bl-u-skeptik", /^En\. Alim Shah$/, "Mula-mula Tak Percaya", /^"Malam sampai/, "\"Saya ada skeptikal sikit… pasal saya tak kenal siapa Totalmen. Tapi untuk botol pertama saya dah rasa dia punya efek…\""], ["bl-u-abang", "bl-u-kedai", /^Abang$/, "Malam Kerap Terjaga", /^"Lepas tiga hari/, "\"Sekarang ni satu dua kali… sebelum ni banyak kali, mengganggu tidurlah.\""]].forEach(function (x) {
+    [["bl-u-alim", "bl-u-skeptik", /^En\. Alim Shah$/, "Mula-mula Tak Percaya", /^"Malam sampai/, "\"Saya tak kenal siapa Totalmen… Tapi untuk botol pertama saya dah rasa dia punya efek…\""], ["bl-u-abang", "bl-u-kedai", /^Abang$/, "Malam Kerap Terjaga", /^"Lepas tiga hari/, "\"Sekarang ni satu dua kali… sebelum ni banyak kali, mengganggu tidurlah.\""]].forEach(function (x) {
       var g = gambar(x[0])[0], s = g && seksyen(g); if (!g) return;
       [2, 4].forEach(function (i) { cari(x[i], s).slice(0, 1).forEach(function (e) { e.textContent = x[i + 1]; }); });
       if (g.tagName === "IMG") g.src = ASAS + x[1] + ".webp"; else g.style.setProperty("background-image", 'url("' + ASAS + x[1] + '.webp")', "important");
