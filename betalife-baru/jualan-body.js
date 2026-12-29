@@ -9,9 +9,9 @@
   /* ===== TETAPAN ===== */
   var RIBEN_SENGET = true;     /* riben senget macam rujukan. false = lurus */
   var LC = "https://s.ladicdn.com/64d0957e7550bc001218243b/", YT = "https://www.youtube.com/shorts/";
-  var VIDEO = { azlee: YT + "HiTHtCRgn3c", roy: YT + "LvIb7BAi4Vc", sepuluh: YT + "IBiDiXkNp2A", alim: YT + "pnn31a9uIYI", seminggu: YT + "IXGLicqSTtY", sg2: YT + "dFU6biimwS4",
+  var VIDEO = { sepuluh: YT + "IBiDiXkNp2A", alim: YT + "pnn31a9uIYI", seminggu: YT + "IXGLicqSTtY", sg2: YT + "dFU6biimwS4",
     dr: LC + "whatsapp-video-2025-02-28-at-24556-pm-20250301033658-cgrfv.mp4", ilham: LC + "betalife-prof-ilham-20261212173607-5dsab.mp4", vn: LC + "betalife-voice-note-20261212173608-audnd.mp4" };
-  var TEMPATAN = location.protocol === "file:", ASAS = TEMPATAN ? "gambar/" : "https://cdn.jsdelivr.net/gh/irwanpauzi/gertriva-ladi@f2e89979116d8cafb9174e9c4bcb5701953d60da/betalife-baru/gambar/";
+  var TEMPATAN = location.protocol === "file:", ASAS = TEMPATAN ? "gambar/" : "https://cdn.jsdelivr.net/gh/irwanpauzi/gertriva-ladi@431f4163f5820ee30fdc99304d2ba72eb0a43e3e/betalife-baru/gambar/";
   var UJIAN = /[?&]ujian=1(&|$)/.test(location.search);
   /* telefon yang minta "kurangkan gerakan": hanya skrol automatik dan denyutan butang video dimatikan. Animasi organ, meter dan slider ialah ISI page, jadi mesti tetap bergerak */
   var TENANG = !!(window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches);
@@ -32,7 +32,7 @@
     "3": { nama: "PAKEJ PENJAGAAN MAKSIMUM", harga: 199, biasa: 507, sub: "3 botol + 2 ebook + Kinoki, tasbih, stokin", dapat: "2 ebook prostat, Kinoki, tasbih digital dan stokin terapi", hadiah: "2 Ebook Prostat, Kinoki, Tasbih Digital, Stokin Terapi", g: "bl-pk-3", tag: "PALING LARIS" }
   };
   /* ebook hadiah: [tajuk, fail PDF]. Dalam WhatsApp, link ialah page jualan + "?ebook=1" (buka panel ebook) */
-  var EBOOK = [["27 Cara Penjagaan Prostat Lelaki", "https://cdn.jsdelivr.net/gh/irwanpauzi/gertriva-ladi@f2e89979116d8cafb9174e9c4bcb5701953d60da/betalife-baru/ebook/27-Cara-Penjagaan-Prostat-Lelaki.pdf"], ["7 Nasihat Pakar Untuk Prostat", "https://cdn.jsdelivr.net/gh/irwanpauzi/gertriva-ladi@f2e89979116d8cafb9174e9c4bcb5701953d60da/betalife-baru/ebook/7-Nasihat-Pakar-Untuk-Prostat.pdf"]];
+  var EBOOK = [["27 Cara Penjagaan Prostat Lelaki", "https://cdn.jsdelivr.net/gh/irwanpauzi/gertriva-ladi@431f4163f5820ee30fdc99304d2ba72eb0a43e3e/betalife-baru/ebook/27-Cara-Penjagaan-Prostat-Lelaki.pdf"], ["7 Nasihat Pakar Untuk Prostat", "https://cdn.jsdelivr.net/gh/irwanpauzi/gertriva-ladi@431f4163f5820ee30fdc99304d2ba72eb0a43e3e/betalife-baru/ebook/7-Nasihat-Pakar-Untuk-Prostat.pdf"]];
   var BAYAR = { fpx: "Online Banking (FPX)", spaylater: "SPayLater", kad: "Kad Kredit / Debit", cod: "COD" };
   var RE_REF = /^BL-[A-Z0-9]{8,20}$/;
   function sv(d, w) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; }
@@ -466,8 +466,8 @@ function blOrgan(hos,asas){
   }
   function cariPoster() {
     if (poster.length) return;
-    [["azlee", /^Azlee Senario$/i, 1], ["roy", /^Roy Azman$/i, 1], ["dr", /^Dr\. Ahmad Mustaqim$/, 0], ["ilham", /^Prof Ilham, Formulator/, 0], ["sepuluh", /^Pakcik, pengguna BETALIFE/, 1], ["alim", /^En\. Alim Shah/, 1], ["seminggu", /^Lepas seminggu makan/, 1], ["sg2", /^Abang, pengguna BETALIFE/, 1], ["vn", /^Nota suara WhatsApp/, 0]].forEach(function (j) {
-      var id = idSah(VIDEO[j[0]]), g = gambar("bl-v-" + j[0])[0]; if (!id || !g) return; g = bekas(g);
+    [["alim", /^En\. Alim Shah$/, 1, "bl-u-alim"], ["sg2", /^Abang$/, 1, "bl-u-abang"], ["dr", /^Dr\. Ahmad Mustaqim$/, 0], ["ilham", /^Prof Ilham, Formulator/, 0], ["sepuluh", /^Pakcik, pengguna BETALIFE/, 1], ["alim", /^En\. Alim Shah/, 1], ["seminggu", /^Lepas seminggu makan/, 1], ["sg2", /^Abang, pengguna BETALIFE/, 1], ["vn", /^Nota suara WhatsApp/, 0]].forEach(function (j) {
+      var id = idSah(VIDEO[j[0]]), g = gambar(j[3] || "bl-v-" + j[0])[0]; if (!id || !g) return; g = bekas(g);
       var rg = kot(g), t = cari(j[1], seksyen(g)).filter(function (e) { var r = kot(e); return r.top >= rg.bottom - 4 && r.top < rg.bottom + 120; })[0], kad = t && cariKad(g, kot(t));
       if (kad) poster.push({ el: g, kad: kad, id: id, tegak: j[2], nama: j[0] });
     });
